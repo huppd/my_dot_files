@@ -8,5 +8,8 @@
       "Bash(git -C * commit *)",
       "Bash(git -C * push *)"
     ]
+  },
+  "worktree": {
+    "bgIsolation": "none"
   }
 }
