@@ -192,4 +192,14 @@ elif [ -f "$VSCODE_REPO_FILE" ]; then
   warn "python3 not found; skipping VS Code settings sync"
 fi
 
+# --- 7. git: use vim as editor (EDITOR/VISUAL stay code for other tools) --
+if command -v git >/dev/null 2>&1; then
+  if [ "$(git config --global --get core.editor)" = "vim" ]; then
+    log "git core.editor already vim, skipping"
+  else
+    git config --global core.editor vim
+    log "set git core.editor = vim"
+  fi
+fi
+
 log "done."
