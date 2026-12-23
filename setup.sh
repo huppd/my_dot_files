@@ -26,6 +26,7 @@ link_dotfile() {
   log "linked $target -> $src"
 }
 link_dotfile "$HOME/.vimrc" "$VIM_DIR/vimrc"
+link_dotfile "$HOME/.tmux.conf" "$VIM_DIR/tmux.conf"
 
 # --- 2. vim-plug itself (vendored; download only as a fallback) ----------
 PLUG_VIM="$VIM_DIR/autoload/plug.vim"

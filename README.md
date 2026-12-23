@@ -99,6 +99,9 @@ What you get in an open file:
   installed.
 - `git-prompt.sh` — vendored upstream (GPLv2) so `__git_ps1` works with no
   network access; used by `bashrc`.
+- `tmux.conf` — tmux settings (mouse mode on: click to switch panes, drag
+  to resize, wheel to scroll; hold Shift to select text normally),
+  symlinked to `~/.tmux.conf` by `setup.sh`.
 - `vscode/settings.json` — portable VS Code/VSCodium settings, patched into
   the real `settings.json` by `setup.sh`.
 - `storage_size.sh` — "what is eating my quota?": `storage_size.sh [DIR]`
