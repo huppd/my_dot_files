@@ -14,8 +14,8 @@ That's it. Re-run `~/.vim/setup.sh` any time — it's safe to run repeatedly.
 
 ## What the setup script does
 
-- Symlinks `~/.vimrc` -> `~/.vim/vimrc` (backs up any pre-existing real file
-  first).
+- Symlinks `~/.vimrc` -> `~/.vim/vimrc` and `~/.tmux.conf` ->
+  `~/.vim/tmux.conf` (backs up any pre-existing real file first).
 - Installs plugins via vim-plug (vendored in `autoload/plug.vim`) into
   `~/.vim/plugged/`.
 - Syncs the portable keys (`editorMode`, `theme`) from `claude/settings.json`
@@ -70,6 +70,50 @@ What you get in an open file:
   `:highlight` in `vimrc`
 - `:Git blame` for the whole file, `:Git` for status, `:Gdiffsplit` to diff
   against the last commit
+
+## VS Code-style keys in Vim
+
+`vimrc` maps a few keys to what VS Code does with them:
+
+| Key | Does |
+|---|---|
+| `Ctrl+/` | toggle comment (line, or the selection) |
+| `Ctrl+A` | select the whole file (normal, visual and insert mode) |
+| `Ctrl+X` | cut the selection, or the current line if nothing is selected |
+| `\a` / `\x` | Vim's own increment / decrement number (moved off `Ctrl+A`/`Ctrl+X`) |
+
+Cut text goes to Vim's unnamed register (paste with `p`). Without a
+`+clipboard` Vim (`vim --version | grep clipboard`) it doesn't reach the
+system clipboard.
+
+The VS Code Vim extension (vscodevim) gets the same behaviour from these keys
+in VS Code's `settings.json`. They're nested values, which `setup.sh`'s
+VS Code sync can't patch, so add them by hand:
+
+```jsonc
+"vim.handleKeys": { "<C-a>": false, "<C-x>": false },
+"vim.normalModeKeyBindingsNonRecursive": [
+  { "before": ["<leader>", "a"], "after": ["<C-a>"] },
+  { "before": ["<leader>", "x"], "after": ["<C-x>"] }
+]
+```
+
+(merge into an existing `vim.handleKeys` instead of adding it twice).
+
+## tmux
+
+`tmux.conf` turns on mouse mode: click a pane to focus it, drag a border to
+resize, scroll with the wheel. Hold Shift while dragging to select text with
+the terminal instead of tmux. After editing it, reload a running tmux with
+`tmux source-file ~/.tmux.conf`.
+
+Handy default keys (prefix `Ctrl+B`, then the key):
+
+- `c` new window, `l` back to the last window, `n` / `p` next / previous
+- `%` split left/right, `"` split top/bottom, `o` or arrows move between
+  panes, `;` last pane, `z` zoom a pane
+- Claude Code also uses `Ctrl+B` (background a command): inside tmux press it
+  twice
 
 ## Limitations
 

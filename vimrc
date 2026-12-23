@@ -23,6 +23,18 @@ let g:gitgutter_highlight_lines = 1
 nmap <C-_> gcc
 xmap <C-_> gc
 
+" Ctrl+A selects the whole buffer and Ctrl+X cuts, matching VS Code (with no
+" selection, Ctrl+X cuts the current line). Cut text goes to Vim's unnamed
+" register (paste with p); this vim has no system clipboard (-clipboard).
+" Vim's own increment/decrement move to \a and \x.
+nnoremap <C-a> ggVG
+xnoremap <C-a> <Esc>ggVG
+inoremap <C-a> <Esc>ggVG
+nnoremap <C-x> dd
+xnoremap <C-x> d
+nnoremap <leader>a <C-a>
+nnoremap <leader>x <C-x>
+
 syntax on
 filetype plugin indent on
 
